@@ -15,10 +15,14 @@
 
 pragma solidity >=0.5.15 <0.6.0;
 
-import "tinlake-math/math.sol";
-import "tinlake-auth/auth.sol";
-
+import "ds-test/test.sol";
 import "../../../test/mock/mock.sol";
 
 contract ReserveMock is Mock {
+
+    function updateMaxCurrency(uint currencyAmount) external {
+
+    }
+
 }
+
