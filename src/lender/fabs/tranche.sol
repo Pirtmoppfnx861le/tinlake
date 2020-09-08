@@ -16,12 +16,10 @@
 pragma solidity >=0.5.15 <0.6.0;
 
 import { Tranche } from "./../tranche.sol";
-import { Memberlist } from "./../token/memberlist.sol";
 import { RestrictedToken } from "./../token/restricted.sol";
 
 contract TrancheFab {
-    function newTranche(address currency, string memory name, string memory symbol) public returns (address tranche, address token, address memberlist) {
-        Memberlist memberlist = new Memberlist();
+    function newTranche(address currency, string memory name, string memory symbol) public returns (address tranche, address token) {
         RestrictedToken restrictedToken = new RestrictedToken(symbol, name);
         Tranche tranche = new Tranche(currency, address(restrictedToken));
         
@@ -31,10 +29,7 @@ contract TrancheFab {
 
         tranche.rely(msg.sender);
         tranche.deny(address(this));
-        memberlist.rely(msg.sender);
-        memberlist.deny(address(this));
 
-
-        return (address(tranche), address(restrictedToken), address(memberlist));
+        return (address(tranche), address(restrictedToken));
     }
 }
